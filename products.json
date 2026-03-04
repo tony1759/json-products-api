@@ -1,0 +1,62 @@
+[
+    {
+        "name": "Vintage T-Shirt",
+        "description": "Tie-dye Grateful Dead T-shirt from the 90s",
+        "price": 35,
+        "categories": ["clothing", "vintage"]
+    },
+    {
+        "name": "Running Shoes",
+        "description": "Lightweight mesh running shoes for everyday training",
+        "price": 89,
+        "categories": ["footwear", "sports"]
+    },
+    {
+        "name": "Wireless Earbuds",
+        "description": "Bluetooth earbuds with noise cancellation",
+        "price": 49,
+        "categories": ["electronics", "audio"]
+    },
+    {
+        "name": "Coffee Mug",
+        "description": "Ceramic mug with funny programming jokes",
+        "price": 15,
+        "categories": ["kitchen", "gifts"]
+    },
+    {
+        "name": "Yoga Mat",
+        "description": "Non-slip exercise mat for yoga and stretching",
+        "price": 30,
+        "categories": ["sports", "fitness"]
+    },
+    {
+        "name": "Leather Wallet",
+        "description": "Slim bifold wallet made from genuine leather",
+        "price": 45,
+        "categories": ["accessories", "gifts"]
+    },
+    {
+        "name": "Desk Lamp",
+        "description": "LED desk lamp with adjustable brightness",
+        "price": 28,
+        "categories": ["electronics", "home"]
+    },
+    {
+        "name": "Backpack",
+        "description": "Water-resistant backpack with laptop compartment",
+        "price": 65,
+        "categories": ["accessories", "school"]
+    },
+    {
+        "name": "Sunglasses",
+        "description": "Polarized UV protection sunglasses",
+        "price": 25,
+        "categories": ["accessories", "vintage"]
+    },
+    {
+        "name": "Phone Case",
+        "description": "Shockproof silicone case for iPhone",
+        "price": 12,
+        "categories": ["electronics", "accessories"]
+    }
+]

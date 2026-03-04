@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API - Trivia Quiz</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Trivia Quiz - Open Trivia DB API</h1>
+
+    <div id="api-controls">
+        <label for="categorySelect">Category: </label>
+        <select id="categorySelect">
+            <option value="9">General Knowledge</option>
+            <option value="18">Science: Computers</option>
+            <option value="11">Film</option>
+            <option value="15">Video Games</option>
+            <option value="21">Sports</option>
+            <option value="23">History</option>
+            <option value="22">Geography</option>
+            <option value="12">Music</option>
+        </select>
+
+        <label for="difficultySelect"> Difficulty: </label>
+        <select id="difficultySelect">
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">Hard</option>
+        </select>
+
+        <br>
+        <button id="getQuestions">Get Trivia Questions</button>
+    </div>
+
+    <div id="result"></div>
+
+    <div class="api-info">
+        <h2>About This API</h2>
+        <p><strong>API Used:</strong> Open Trivia Database (OpenTDB)</p>
+        <p><strong>Why I chose it:</strong> I picked this API because trivia is fun and it was easy to
+            display the questions and answers in a nice format. It also has a lot of categories to choose from
+            which makes it more interactive.</p>
+        <p><strong>Website:</strong> <a href="https://opentdb.com/" target="_blank">https://opentdb.com/</a></p>
+        <p><strong>Parameters used:</strong></p>
+        <ul>
+            <li><strong>amount</strong> - how many questions to get (I used 5)</li>
+            <li><strong>category</strong> - the category ID number (like 18 for Computers)</li>
+            <li><strong>difficulty</strong> - easy, medium, or hard</li>
+            <li><strong>type</strong> - I used "multiple" for multiple choice questions</li>
+        </ul>
+        <p><strong>Example URL:</strong><br>
+            <code>https://opentdb.com/api.php?amount=5&category=18&difficulty=easy&type=multiple</code>
+        </p>
+        <p><strong>Where this API would be helpful:</strong> This API would be useful for building
+            educational quiz apps, study tools for students, or a trivia game night website. Teachers
+            could use it to make fun review games for their students.</p>
+    </div>
+
+    <script>
+        $("#getQuestions").click(function() {
+            var category = $("#categorySelect").val();
+            var difficulty = $("#difficultySelect").val();
+
+            var url = "https://opentdb.com/api.php?amount=5&category=" + category +
+                      "&difficulty=" + difficulty + "&type=multiple";
+
+            $.get(url, function(data) {
+                if (typeof data === "string") {
+                    data = JSON.parse(data);
+                }
+
+                if (data.response_code !== 0) {
+                    $("#result").html("<p>No questions found for that combo. Try different options!</p>");
+                    return;
+                }
+
+                var output = "";
+
+                for (var i = 0; i < data.results.length; i++) {
+                    var q = data.results[i];
+
+                    // combine correct + incorrect answers and shuffle
+                    var answers = q.incorrect_answers.slice();
+                    answers.push(q.correct_answer);
+                    answers = shuffleArray(answers);
+
+                    output += "<div class='trivia-question'>";
+                    output += "<span class='difficulty " + q.difficulty + "'>" + q.difficulty.toUpperCase() + "</span>";
+                    output += "<h3>Q" + (i + 1) + ": " + decodeHTML(q.question) + "</h3>";
+                    output += "<ul class='answers'>";
+
+                    for (var j = 0; j < answers.length; j++) {
+                        var isCorrect = (answers[j] === q.correct_answer) ? "correct" : "";
+                        output += "<li class='" + isCorrect + "'>" + decodeHTML(answers[j]) + "</li>";
+                    }
+
+                    output += "</ul>";
+                    output += "</div>";
+                }
+
+                $("#result").html(output);
+            });
+        });
+
+        // helper to shuffle the answers array
+        function shuffleArray(arr) {
+            for (var i = arr.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var temp = arr[i];
+                arr[i] = arr[j];
+                arr[j] = temp;
+            }
+            return arr;
+        }
+
+        // helper to decode HTML entities from the API
+        function decodeHTML(text) {
+            var txt = document.createElement("textarea");
+            txt.innerHTML = text;
+            return txt.value;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Display JSON</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Task 3: Display Products from JSON</h1>
+    <button id="loadBtn">Load Products</button>
+    <div id="result"></div>
+
+    <script>
+        $("#loadBtn").click(function() {
+            $.get("products.json", function(data) {
+                // if data comes back as string, parse it
+                if (typeof data === "string") {
+                    data = JSON.parse(data);
+                }
+
+                var output = "";
+                for (var i = 0; i < data.length; i++) {
+                    output += "<div class='product-card'>";
+                    output += "<h2>" + data[i].name + "</h2>";
+                    output += "<p class='description'>" + data[i].description + "</p>";
+                    output += "<p class='price'>Price: $" + data[i].price + "</p>";
+                    output += "<p class='categories'>Categories: " + data[i].categories.join(", ") + "</p>";
+                    output += "</div>";
+                }
+
+                $("#result").html(output);
+            });
+        });
+    </script>
+</body>
+</html>

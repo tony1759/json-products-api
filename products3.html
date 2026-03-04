@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Filter</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Task 4: Filter Products</h1>
+
+    <div id="controls">
+        <select id="categorySelect">
+            <option value="">-- Select a Category --</option>
+        </select>
+        <button id="filterBtn">Filter</button>
+    </div>
+
+    <div id="result"></div>
+
+    <script>
+        var productsData = [];
+
+        // load JSON on page load to populate the dropdown
+        $(document).ready(function() {
+            $.get("products.json", function(data) {
+                if (typeof data === "string") {
+                    data = JSON.parse(data);
+                }
+                productsData = data;
+
+                // get all unique categories from the data
+                var categories = [];
+                for (var i = 0; i < data.length; i++) {
+                    for (var j = 0; j < data[i].categories.length; j++) {
+                        var cat = data[i].categories[j];
+                        if (categories.indexOf(cat) === -1) {
+                            categories.push(cat);
+                        }
+                    }
+                }
+
+                // sort them alphabetically
+                categories.sort();
+
+                // add each category to the dropdown
+                for (var k = 0; k < categories.length; k++) {
+                    $("#categorySelect").append(
+                        "<option value='" + categories[k] + "'>" + categories[k] + "</option>"
+                    );
+                }
+            });
+        });
+
+        // filter button click
+        $("#filterBtn").click(function() {
+            var selected = $("#categorySelect").val();
+
+            if (selected === "") {
+                $("#result").html("<p>Please select a category first.</p>");
+                return;
+            }
+
+            var output = "<h2>Products in '" + selected + "':</h2>";
+            var found = false;
+
+            for (var i = 0; i < productsData.length; i++) {
+                if (productsData[i].categories.indexOf(selected) !== -1) {
+                    output += "<div class='product-card'>";
+                    output += "<p class='product-name'>" + productsData[i].name + "</p>";
+                    output += "</div>";
+                    found = true;
+                }
+            }
+
+            if (!found) {
+                output += "<p>No products found in this category.</p>";
+            }
+
+            $("#result").html(output);
+        });
+    </script>
+</body>
+</html>
